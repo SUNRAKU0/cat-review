@@ -1,3 +1,6 @@
+// Cat review entry: a cat's one-line review of its human's life choices,
+// in the cat's voice. The program writes that single line to
+// /output/entry.txt. Gate: 1 to 199 characters, not only whitespace.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
