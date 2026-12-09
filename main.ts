@@ -11,6 +11,13 @@ const outputDir = process.env.MAKEFUN_OUTPUT_DIR
   ? resolve(process.env.MAKEFUN_OUTPUT_DIR)
   : join(botDir, "out");
 
+if (line.length < 1 || line.length > 199 || line.trim().length === 0) {
+  console.error(
+    `Invalid entry line: must be 1-199 characters and not only whitespace (got ${line.length}).`
+  );
+  process.exit(1);
+}
+
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "entry.txt"), line + "\n", "utf8");
 console.log(`Wrote ${line.length} characters to ${join(outputDir, "entry.txt")}`);
